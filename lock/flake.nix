@@ -34,7 +34,7 @@
     async = {
       flake = false;
       type = "tarball";
-      url = "https://elpa.gnu.org/packages/async-1.9.9.tar";
+      url = "https://elpa.gnu.org/packages/async-2.0.tar";
     };
     auto-dark = {
       flake = false;
@@ -923,5 +923,5 @@
       url = "https://codeberg.org/meow_king/zig-ts-mode.git";
     };
   };
-  outputs = { ... }: { };
+  outputs = _: { };
 }
