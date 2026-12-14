@@ -8,7 +8,7 @@ builtins.intersectAttrs prev {
     postPatch = (old.postPatch or "") + ''
       substituteInPlace astro-ts-mode.el \
         --replace-fail "(treesit-ready-p 'astro)" \
-                       "(and (require 'treesit nil t) (treesit-ready-p 'astro))"
+                       "(and (require 'treesit nil t) (treesit-ready-p 'astro t))"
     '';
   });
 
