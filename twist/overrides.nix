@@ -4,6 +4,14 @@
 { pkgs }:
 _final: prev:
 builtins.intersectAttrs prev {
+  astro-ts-mode = prev.astro-ts-mode.overrideAttrs (old: {
+    postPatch = (old.postPatch or "") + ''
+      substituteInPlace astro-ts-mode.el \
+        --replace-fail "(treesit-ready-p 'astro)" \
+                       "(and (require 'treesit nil t) (treesit-ready-p 'astro))"
+    '';
+  });
+
   emacsql-sqlite = prev.emacsql-sqlite.overrideAttrs (old: {
     buildInputs = old.buildInputs ++ [ pkgs.sqlite ];
 
