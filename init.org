@@ -869,7 +869,7 @@ All faces from both built-in features and external packages are centrally manage
        ;; dashboard
        `(dashboard-text-banner ((,c :family "monospace" :foreground ,blue-warmer)))
        ;; dired-filter
-       `(‎dired-filter-group-header‎ ((,c :background ,bg-lavender :box(:line-width 2 :color ,bg-lavender))))
+       `(dired-filter-group-header ((,c :background ,bg-lavender :box(:line-width 2 :color ,bg-lavender))))
        ;; goggles
        `(goggles-added ((,c :background ,bg-added-refine)))
        `(goggles-changed ((,c :background ,bg-changed-refine)))
@@ -1052,8 +1052,8 @@ minor mode that hides/masks your modeline
   :ensure t
   :commands
   (hide-mode-line-mode
-   ‎turn-on-hide-mode-line-mode‎
-   ‎turn-off-hide-mode-line-mode‎))
+   turn-on-hide-mode-line-mode
+   turn-off-hide-mode-line-mode))
 #+end_src
 **** minions
 #+begin_quote
@@ -2997,7 +2997,7 @@ Show git blame info about current line
   (blamer-min-offset 60)
   (blamer-author-formatter "%s ")
   (blamer-commit-formatter "● \'%s\' ● ")
-  (‎blamer-datetime-formatter‎ "[%s]")
+  (blamer-datetime-formatter "[%s]")
   (blamer-view 'overlay)
   :bind
   ((:map help-map
@@ -3872,7 +3872,7 @@ Refactoring functions for gptel
   :after gptel
   :demand t
   :custom
-  (‎gptel-rewrite-default-action‎ 'dispatch)
+  (gptel-rewrite-default-action 'dispatch)
   :config
   (with-eval-after-load 'embark
     (keymap-set embark-region-map "!" #'gptel-rewrite)))
